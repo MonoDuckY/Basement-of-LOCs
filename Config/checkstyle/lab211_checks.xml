@@ -1,0 +1,149 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC
+          "-//Puppy Crawl//DTD Check Configuration 1.3//EN"
+          "http://www.puppycrawl.com/dtds/configuration_1_3.dtd">
+
+<!--
+
+  LAB211 CheckStyle configuration.
+
+  Derived from the bundled sun_checks.xml (CheckStyle 6.15, the same engine as
+  the netbeans-checkstyle plugin) with exactly four modules removed:
+
+      JavadocMethod, JavadocType, JavadocVariable, JavadocStyle
+
+  Rationale: neither the LAB211 assignment specifications nor this repository's
+  README require Javadoc. sun_checks.xml is CheckStyle's maximalist demo config
+  and enforcing Javadoc on private fields adds boilerplate without teaching
+  anything about OOP.
+
+  Everything else from sun_checks.xml is deliberately KEPT, including the two
+  modules that are cheap to satisfy and worth the discipline:
+
+      DesignForExtension  -> declare `final` on classes you do not extend
+      FinalParameters     -> declare `final` on method/constructor parameters
+
+  JavadocPackage is also kept: the five package-info.java files already exist
+  in every project, so it costs nothing.
+
+  Usage (verify with the real engine, not with an IDE badge):
+
+      C:\Tools\jdk8\bin\java ^
+        -cp "%APPDATA%\NetBeans\8.0.2\modules\autoload\ext\*;%TEMP%\commons-cli.jar" ^
+        com.puppycrawl.tools.checkstyle.Main ^
+        -c Config\checkstyle\lab211_checks.xml ^
+        Exercises\<Bai>\Source\<Project>\src
+
+  Note: the machine that grades the assignment may still run the unmodified
+  sun_checks.xml. Being clean under sun_checks is a superset of being clean
+  under this config.
+
+-->
+
+<module name="Checker">
+
+    <property name="fileExtensions" value="java, properties, xml"/>
+
+    <!-- Checks that a package-info.java file exists for each package.     -->
+    <module name="JavadocPackage"/>
+
+    <!-- Checks whether files end with a new line.                        -->
+    <module name="NewlineAtEndOfFile"/>
+
+    <!-- Checks that property files contain the same keys.         -->
+    <module name="Translation"/>
+
+    <!-- Checks for Size Violations.                    -->
+    <module name="FileLength"/>
+
+    <!-- Checks for whitespace                               -->
+    <module name="FileTabCharacter"/>
+
+    <!-- Miscellaneous other checks.                   -->
+    <module name="RegexpSingleline">
+       <property name="format" value="\s+$"/>
+       <property name="minimum" value="0"/>
+       <property name="maximum" value="0"/>
+       <property name="message" value="Line has trailing spaces."/>
+    </module>
+
+    <module name="TreeWalker">
+
+        <!-- Javadoc checks intentionally removed for LAB211: -->
+        <!--   JavadocMethod, JavadocType, JavadocVariable, JavadocStyle -->
+
+        <!-- Checks for Naming Conventions.                  -->
+        <module name="ConstantName"/>
+        <module name="LocalFinalVariableName"/>
+        <module name="LocalVariableName"/>
+        <module name="MemberName"/>
+        <module name="MethodName"/>
+        <module name="PackageName"/>
+        <module name="ParameterName"/>
+        <module name="StaticVariableName"/>
+        <module name="TypeName"/>
+
+        <!-- Checks for imports                              -->
+        <module name="AvoidStarImport"/>
+        <module name="IllegalImport"/> <!-- defaults to sun.* packages -->
+        <module name="RedundantImport"/>
+        <module name="UnusedImports">
+            <property name="processJavadoc" value="false"/>
+        </module>
+
+        <!-- Checks for Size Violations.                    -->
+        <module name="LineLength"/>
+        <module name="MethodLength"/>
+        <module name="ParameterNumber"/>
+
+        <!-- Checks for whitespace                               -->
+        <module name="EmptyForIteratorPad"/>
+        <module name="GenericWhitespace"/>
+        <module name="MethodParamPad"/>
+        <module name="NoWhitespaceAfter"/>
+        <module name="NoWhitespaceBefore"/>
+        <module name="OperatorWrap"/>
+        <module name="ParenPad"/>
+        <module name="TypecastParenPad"/>
+        <module name="WhitespaceAfter"/>
+        <module name="WhitespaceAround"/>
+
+        <!-- Modifier Checks                                    -->
+        <module name="ModifierOrder"/>
+        <module name="RedundantModifier"/>
+
+        <!-- Checks for blocks. You know, those {}'s         -->
+        <module name="AvoidNestedBlocks"/>
+        <module name="EmptyBlock"/>
+        <module name="LeftCurly"/>
+        <module name="NeedBraces"/>
+        <module name="RightCurly"/>
+
+        <!-- Checks for common coding problems               -->
+        <module name="AvoidInlineConditionals"/>
+        <module name="EmptyStatement"/>
+        <module name="EqualsHashCode"/>
+        <module name="HiddenField"/>
+        <module name="IllegalInstantiation"/>
+        <module name="InnerAssignment"/>
+        <module name="MagicNumber"/>
+        <module name="MissingSwitchDefault"/>
+        <module name="SimplifyBooleanExpression"/>
+        <module name="SimplifyBooleanReturn"/>
+
+        <!-- Checks for class design                         -->
+        <module name="DesignForExtension"/>
+        <module name="FinalClass"/>
+        <module name="HideUtilityClassConstructor"/>
+        <module name="InterfaceIsType"/>
+        <module name="VisibilityModifier"/>
+
+        <!-- Miscellaneous other checks.                   -->
+        <module name="ArrayTypeStyle"/>
+        <module name="FinalParameters"/>
+        <module name="TodoComment"/>
+        <module name="UpperEll"/>
+
+    </module>
+
+</module>
