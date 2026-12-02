@@ -8,23 +8,22 @@
   LAB211 CheckStyle configuration.
 
   Derived from the bundled sun_checks.xml (CheckStyle 6.15, the same engine as
-  the netbeans-checkstyle plugin) with exactly four modules removed:
+  the netbeans-checkstyle plugin) with exactly five modules removed:
 
-      JavadocMethod, JavadocType, JavadocVariable, JavadocStyle
+      JavadocMethod, JavadocType, JavadocVariable, JavadocStyle, JavadocPackage
 
   Rationale: neither the LAB211 assignment specifications nor this repository's
   README require Javadoc. sun_checks.xml is CheckStyle's maximalist demo config
   and enforcing Javadoc on private fields adds boilerplate without teaching
-  anything about OOP.
+  anything about OOP. JavadocPackage was dropped on 2026-12-02 (approved by the
+  course instructor) so that package-info.java is optional; the three earlier
+  projects keep theirs, new projects may skip it.
 
   Everything else from sun_checks.xml is deliberately KEPT, including the two
   modules that are cheap to satisfy and worth the discipline:
 
       DesignForExtension  -> declare `final` on classes you do not extend
       FinalParameters     -> declare `final` on method/constructor parameters
-
-  JavadocPackage is also kept: the five package-info.java files already exist
-  in every project, so it costs nothing.
 
   Usage (verify with the real engine, not with an IDE badge):
 
@@ -44,8 +43,8 @@
 
     <property name="fileExtensions" value="java, properties, xml"/>
 
-    <!-- Checks that a package-info.java file exists for each package.     -->
-    <module name="JavadocPackage"/>
+    <!-- JavadocPackage intentionally removed (2026-12-02, instructor-approved): -->
+    <!-- package-info.java is optional under this config.                        -->
 
     <!-- Checks whether files end with a new line.                        -->
     <module name="NewlineAtEndOfFile"/>

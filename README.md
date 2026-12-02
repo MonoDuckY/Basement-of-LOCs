@@ -27,7 +27,7 @@ LAB211/
 2. **Mỗi project trong `Source/` chia 5 package cố định:**
 
    ```
-   src/<package-gốc>/
+   src/
    ├── bo/           # Business Object — logic nghiệp vụ (vd: SortBO, StudentBO)
    ├── controller/   # Điều hướng dữ liệu (data flow) giữa ui ↔ bo
    ├── entity/       # Lớp thực thể/model (vd: Student, Product)
@@ -35,16 +35,28 @@ LAB211/
    └── utils/        # Tiện ích: validation, input scanner, format...
    ```
 
+   **Root package bọc ngoài (vd `contact.entity`) là TUỲ CHỌN** — giảng viên
+   bộ môn đã chấp thuận (2026-12-02, bài J1.S.P0054). Ba bài cũ
+   (`quicksort.*`, `checkformat.*`, `fruitshop.*`) giữ nguyên root package
+   của chúng, không refactor; bài mới có thể để phẳng `entity`, `bo`, ...
+   ngay dưới `src/`. Lý do bỏ yêu cầu: mỗi thời điểm chỉ làm 1 project nên
+   rủi ro trùng tên class giữa các project là không thực tế.
+
+   **`package-info.java` cũng TUỲ CHỌN** theo cùng quyết định trên (module
+   `JavadocPackage` đã gỡ khỏi config CheckStyle).
+
 3. **Coding convention:** Class = `PascalCase`, method/biến = `camelCase`,
    hằng số = `UPPER_SNAKE_CASE`, package = chữ thường; tên rõ nghĩa,
    nhất quán giữa các bài. Rà bằng CheckStyle trước khi nộp với config
    [`Config/checkstyle/lab211_checks.xml`](Config/checkstyle/lab211_checks.xml).
 
    Config này là `sun_checks.xml` (CheckStyle 6.15 — cùng engine với plugin
-   netbeans-checkstyle) **đã bỏ 4 module Javadoc**: `JavadocMethod`,
-   `JavadocType`, `JavadocVariable`, `JavadocStyle`. Lý do: đề bài LAB211 và
-   README này đều không yêu cầu Javadoc; bắt Javadoc trên field private chỉ
-   thêm boilerplate.
+   netbeans-checkstyle) **đã bỏ 5 module Javadoc**: `JavadocMethod`,
+   `JavadocType`, `JavadocVariable`, `JavadocStyle`, `JavadocPackage`. Lý do:
+   đề bài LAB211 và README này đều không yêu cầu Javadoc; bắt Javadoc trên
+   field private chỉ thêm boilerplate. Riêng `JavadocPackage` gỡ ngày
+   2026-12-02 theo chấp thuận của giảng viên — `package-info.java` chuyển
+   sang tuỳ chọn (xem rule #2 ở trên).
 
    **Giữ nguyên** hai module rẻ mà đáng giữ — `DesignForExtension` (khai báo
    `final` cho class không kế thừa) và `FinalParameters` (`final` trên mọi
