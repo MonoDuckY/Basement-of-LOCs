@@ -1,88 +1,80 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package entity;
 
-/**
- *
- * @author DuckY
- */
-public class Contact {
-    private int contactId;
+public final class Contact {
+
+    private final int contactId;
     private String fullName;
+    private String firstName;
+    private String lastName;
     private String group;
     private String address;
     private String phone;
-    private String firstName;
-    private String lastName;
 
-    public Contact(int contactId, String fullName, String group, String address, String phone, String firstName, String lastName) {
-        this.contactId = contactId;
-        this.fullName = fullName;
-        this.group = group;
-        this.address = address;
-        this.phone = phone;
-        this.firstName = firstName;
-        this.lastName = lastName;
+    public Contact(final int id, final String name, final String contactGroup,
+            final String contactAddress, final String phoneNumber) {
+        this.contactId = id;
+        this.group = contactGroup;
+        this.address = contactAddress;
+        this.phone = phoneNumber;
+        setFullName(name);
     }
 
     public int getContactId() {
         return contactId;
     }
 
-    public void setContactId(int contactId) {
-        this.contactId = contactId;
-    }
-
     public String getFullName() {
         return fullName;
     }
 
-    public void setFullName(String fullName) {
-        this.fullName = fullName;
-    }
-
-    public String getGroup() {
-        return group;
-    }
-
-    public void setGroup(String group) {
-        this.group = group;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
+    public void setFullName(final String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Full name must not be empty.");
+        }
+        this.fullName = name.trim();
+        deriveNameParts();
     }
 
     public String getFirstName() {
         return firstName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
     public String getLastName() {
         return lastName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public String getGroup() {
+        return group;
     }
-    
-    
+
+    public void setGroup(final String contactGroup) {
+        this.group = contactGroup;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(final String contactAddress) {
+        this.address = contactAddress;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(final String phoneNumber) {
+        this.phone = phoneNumber;
+    }
+
+    private void deriveNameParts() {
+        int firstSpace = fullName.indexOf(' ');
+        if (firstSpace < 0) {
+            this.firstName = fullName;
+            this.lastName = "";
+        } else {
+            this.firstName = fullName.substring(0, firstSpace);
+            this.lastName = fullName.substring(firstSpace + 1).trim();
+        }
+    }
 }
