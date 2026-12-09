@@ -13,10 +13,10 @@ public final class Contact {
     public Contact(final int id, final String name, final String contactGroup,
             final String contactAddress, final String phoneNumber) {
         this.contactId = id;
-        this.group = contactGroup;
-        this.address = contactAddress;
-        this.phone = phoneNumber;
         setFullName(name);
+        setGroup(contactGroup);
+        setAddress(contactAddress);
+        setPhone(phoneNumber);
     }
 
     public int getContactId() {
@@ -28,10 +28,8 @@ public final class Contact {
     }
 
     public void setFullName(final String name) {
-        if (name == null || name.trim().isEmpty()) {
-            throw new IllegalArgumentException("Full name must not be empty.");
-        }
-        this.fullName = name.trim();
+        this.fullName = requireNonBlank(name, "Full name")
+                .replaceAll("\\s+", " ");
         deriveNameParts();
     }
 
@@ -48,7 +46,7 @@ public final class Contact {
     }
 
     public void setGroup(final String contactGroup) {
-        this.group = contactGroup;
+        this.group = requireNonBlank(contactGroup, "Group");
     }
 
     public String getAddress() {
@@ -56,7 +54,7 @@ public final class Contact {
     }
 
     public void setAddress(final String contactAddress) {
-        this.address = contactAddress;
+        this.address = requireNonBlank(contactAddress, "Address");
     }
 
     public String getPhone() {
@@ -64,7 +62,15 @@ public final class Contact {
     }
 
     public void setPhone(final String phoneNumber) {
-        this.phone = phoneNumber;
+        this.phone = requireNonBlank(phoneNumber, "Phone");
+    }
+
+    private String requireNonBlank(final String value, final String fieldName) {
+        if (value == null || value.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    fieldName + " must not be empty.");
+        }
+        return value.trim();
     }
 
     private void deriveNameParts() {
@@ -74,7 +80,7 @@ public final class Contact {
             this.lastName = "";
         } else {
             this.firstName = fullName.substring(0, firstSpace);
-            this.lastName = fullName.substring(firstSpace + 1).trim();
+            this.lastName = fullName.substring(firstSpace + 1);
         }
     }
 }

@@ -14,9 +14,8 @@ public final class Main {
         Scanner scanner = new Scanner(System.in);
         ValidatedInput input = new ValidatedInput(scanner);
         ContactBO contactBO = new ContactBO();
-        ContactUI contactUI = new ContactUI(input);
-        ContactController controller =
-                new ContactController(contactBO, contactUI);
-        controller.run();
+        ContactController controller = new ContactController(contactBO);
+        ContactUI contactUI = new ContactUI(input, controller);
+        contactUI.run();
     }
 }

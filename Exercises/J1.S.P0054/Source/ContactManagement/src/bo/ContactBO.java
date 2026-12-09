@@ -17,28 +17,22 @@ public final class ContactBO {
         this.lastId = 0;
     }
 
-    public boolean addContact(final List<Contact> list, final Contact contact) {
-        if (list == null || contact == null) {
-            return false;
-        }
-        if (!PhoneValidator.isValid(contact.getPhone())) {
-            return false;
-        }
-        return list.add(contact);
-    }
-
-    public Contact addContact(final String name, final String group,
+    public boolean addContact(final String name, final String group,
             final String address, final String phone) {
+        if (isBlank(name) || isBlank(group) || isBlank(address)) {
+            return false;
+        }
         if (!PhoneValidator.isValid(phone)) {
-            throw new IllegalArgumentException("Invalid phone format: "
-                    + phone);
+            return false;
         }
         int nextId = lastId + 1;
         Contact created = new Contact(nextId, name, group, address,
                 phone.trim());
-        addContact(contacts, created);
-        lastId = nextId;
-        return created;
+        if (contacts.add(created)) {
+            lastId = nextId;
+            return true;
+        }
+        return false;
     }
 
     public List<Contact> getAllContacts() {
@@ -54,14 +48,10 @@ public final class ContactBO {
         return null;
     }
 
-    public boolean deleteContact(final List<Contact> list,
-            final Contact contact) {
-        if (list == null || contact == null) {
-            return false;
-        }
-        Iterator<Contact> iterator = list.iterator();
+    public boolean deleteContact(final int id) {
+        Iterator<Contact> iterator = contacts.iterator();
         while (iterator.hasNext()) {
-            if (iterator.next().getContactId() == contact.getContactId()) {
+            if (iterator.next().getContactId() == id) {
                 iterator.remove();
                 return true;
             }
@@ -69,8 +59,7 @@ public final class ContactBO {
         return false;
     }
 
-    public boolean deleteContact(final int id) {
-        Contact target = findById(id);
-        return deleteContact(contacts, target);
+    private boolean isBlank(final String value) {
+        return value == null || value.trim().isEmpty();
     }
 }

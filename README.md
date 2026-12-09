@@ -29,11 +29,16 @@ LAB211/
    ```
    src/
    ├── bo/           # Business Object — logic nghiệp vụ (vd: SortBO, StudentBO)
-   ├── controller/   # Điều hướng dữ liệu (data flow) giữa ui ↔ bo
+   ├── controller/   # Điều hướng dữ liệu (data flow): nhận yêu cầu từ ui, gọi bo/utils/entity và trả kết quả về ui
    ├── entity/       # Lớp thực thể/model (vd: Student, Product)
-   ├── ui/           # User interface — menu, nhập/xuất
+   ├── ui/           # User interface — menu, nhập/xuất, gọi xuống controller
    └── utils/        # Tiện ích: validation, input scanner, format...
    ```
+
+   **Chiều phụ thuộc bắt buộc (cập nhật 2026-12-09 sau review bài J1.S.P0054):**
+   - Luồng gọi đi **một chiều từ trên xuống**: `ui` → `controller` → `bo` / `utils` / `entity`.
+   - **`controller` KHÔNG được giữ tham chiếu hay gọi ngược lên `ui`** (không gọi `ui.prompt...()`, `ui.showMessage(...)`, `ui.displayAll(...)`). `ui` chủ động nhập dữ liệu, gọi xuống `controller`, nhận dữ liệu/kết quả trả về rồi tự hiển thị.
+   - **Thiết kế `bo` theo hướng tái sử dụng (cho người khác dùng được):** API public của `bo` phải rõ ràng, nhất quán về kiểu trả về và cách báo lỗi (không trộn lẫn kiểu hàm trả `boolean` với hàm ném `Exception` cùng tên gây hiểu lầm), tránh để các hàm overload mâu thuẫn vòng đời trạng thái bên trong (vd `lastId`, `contacts`).
 
    **Root package bọc ngoài (vd `contact.entity`) là TUỲ CHỌN** — giảng viên
    bộ môn đã chấp thuận (2026-12-02, bài J1.S.P0054). Ba bài cũ
