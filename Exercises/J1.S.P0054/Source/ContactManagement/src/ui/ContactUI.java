@@ -106,7 +106,8 @@ public final class ContactUI {
 
     private void handleDelete() {
         System.out.println("------- Delete a Contact -------");
-        int id = input.readPositiveInt("Enter ID: ", "ID is digit");
+        int id = input.readPositiveInt(
+                "Enter ID: ", "ID is digit", "ID must be greater than 0.");
         if (controller.deleteContact(id)) {
             System.out.println("Successful");
         } else {

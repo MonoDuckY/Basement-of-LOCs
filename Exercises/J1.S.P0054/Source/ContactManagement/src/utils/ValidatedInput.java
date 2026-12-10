@@ -28,7 +28,8 @@ public final class ValidatedInput {
         }
     }
 
-    public int readPositiveInt(final String prompt, final String errorMsg) {
+    public int readPositiveInt(final String prompt,
+            final String notNumberMsg, final String nonPositiveMsg) {
         while (true) {
             System.out.print(prompt);
             String raw = scanner.nextLine().trim();
@@ -37,9 +38,9 @@ public final class ValidatedInput {
                 if (parsed > 0) {
                     return parsed;
                 }
-                System.out.println(errorMsg);
+                System.out.println(nonPositiveMsg);
             } catch (NumberFormatException ex) {
-                System.out.println(errorMsg);
+                System.out.println(notNumberMsg);
             }
         }
     }

@@ -14,8 +14,8 @@ public final class Main {
         Scanner scanner = new Scanner(System.in);
         ValidatedInput input = new ValidatedInput(scanner);
         Ebank ebank = new Ebank();
-        EbankUI ui = new EbankUI(input);
-        EbankController controller = new EbankController(ebank, ui);
-        controller.run();
+        EbankController controller = new EbankController(ebank);
+        EbankUI ui = new EbankUI(input, controller);
+        ui.run();
     }
 }

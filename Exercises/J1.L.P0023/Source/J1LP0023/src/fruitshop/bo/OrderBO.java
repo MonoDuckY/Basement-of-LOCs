@@ -2,6 +2,7 @@ package fruitshop.bo;
 
 import fruitshop.entity.Item;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Hashtable;
 import java.util.Set;
 
@@ -12,9 +13,14 @@ public final class OrderBO {
     private final Hashtable<String, ArrayList<Item>> orders =
             new Hashtable<String, ArrayList<Item>>();
 
-    public void saveOrder(final String customerName,
+    public boolean saveOrder(final String customerName,
             final ArrayList<Item> items) {
-        orders.put(customerName, items);
+        if (customerName == null || customerName.trim().isEmpty()
+                || items == null || items.isEmpty()) {
+            return false;
+        }
+        orders.put(customerName.trim(), new ArrayList<Item>(items));
+        return true;
     }
 
     public boolean isEmpty() {
@@ -22,10 +28,13 @@ public final class OrderBO {
     }
 
     public Set<String> getCustomerNames() {
-        return orders.keySet();
+        return Collections.unmodifiableSet(orders.keySet());
     }
 
     public ArrayList<Item> getItemsOf(final String customerName) {
-        return orders.get(customerName);
+        if (customerName == null || !orders.containsKey(customerName)) {
+            return null;
+        }
+        return new ArrayList<Item>(orders.get(customerName));
     }
 }

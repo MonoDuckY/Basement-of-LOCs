@@ -65,7 +65,10 @@ public final class ShoppingUI {
         }
         System.out.println(AVAILABLE + available);
         int amount = input.readInt(QUANTITY_PROMPT, 1, available);
-        cart.add(controller.sell(fruit, amount));
+        Item sold = controller.sell(fruit, amount);
+        if (sold != null) {
+            cart.add(sold);
+        }
         return !input.readYesNo(ORDER_NOW_PROMPT);
     }
 

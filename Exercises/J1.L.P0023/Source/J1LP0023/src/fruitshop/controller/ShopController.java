@@ -12,9 +12,9 @@ public final class ShopController {
     private final FruitBO fruitBO = new FruitBO();
     private final OrderBO orderBO = new OrderBO();
 
-    public void createFruit(final String name, final double price,
+    public boolean createFruit(final String name, final double price,
             final String origin, final int quantity) {
-        fruitBO.createFruit(name, price, origin, quantity);
+        return fruitBO.createFruit(name, price, origin, quantity);
     }
 
     public int getFruitCount() {
@@ -30,13 +30,12 @@ public final class ShopController {
     }
 
     public Item sell(final Fruit fruit, final int amount) {
-        fruit.sell(amount);
-        return new Item(fruit, amount);
+        return fruitBO.sell(fruit, amount);
     }
 
-    public void saveOrder(final String customerName,
+    public boolean saveOrder(final String customerName,
             final ArrayList<Item> items) {
-        orderBO.saveOrder(customerName, items);
+        return orderBO.saveOrder(customerName, items);
     }
 
     public boolean hasOrders() {
