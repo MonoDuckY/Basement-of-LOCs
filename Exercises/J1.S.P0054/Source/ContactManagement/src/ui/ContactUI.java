@@ -12,16 +12,6 @@ public final class ContactUI {
     private static final int OPTION_DELETE = 3;
     private static final int OPTION_EXIT = 4;
 
-    private static final String PHONE_FORMAT_HINT =
-            "Please input Phone flow\n"
-            + "- 1234567890\n"
-            + "- 123-456-7890\n"
-            + "- 123-456-7890 x1234\n"
-            + "- 123-456-7890 ext1234\n"
-            + "- (123)-456-7890\n"
-            + "- 123.456.7890\n"
-            + "- 123 456 7890";
-
     private static final String ROW_FORMAT =
             "%-4s %-18s %-12s %-14s %-10s %-12s %-20s%n";
 
@@ -93,11 +83,7 @@ public final class ContactUI {
 
     private void handleAdd() {
         System.out.println("-------- Add a Contact --------");
-        String name = input.readNonEmpty("Enter Name: ");
-        String group = input.readNonEmpty("Enter Group: ");
-        String address = input.readNonEmpty("Enter Address: ");
-        String phone = input.readPhone("Enter Phone: ", PHONE_FORMAT_HINT);
-        if (controller.addContact(name, group, address, phone)) {
+        if (controller.addContact() != null) {
             System.out.println("Successful");
         } else {
             System.out.println("Failed to add contact.");
@@ -106,9 +92,7 @@ public final class ContactUI {
 
     private void handleDelete() {
         System.out.println("------- Delete a Contact -------");
-        int id = input.readPositiveInt(
-                "Enter ID: ", "ID is digit", "ID must be greater than 0.");
-        if (controller.deleteContact(id)) {
+        if (controller.deleteContact()) {
             System.out.println("Successful");
         } else {
             System.out.println("No found contact");

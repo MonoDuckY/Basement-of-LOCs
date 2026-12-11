@@ -11,6 +11,7 @@ public final class Main {
 
     public static void main(final String[] args) {
         ValidatedInput input = new ValidatedInput(new Scanner(System.in));
-        new MainMenu(new ShopController(), input).run();
+        ShopController controller = new ShopController(input);
+        new MainMenu(controller, input).run();
     }
 }

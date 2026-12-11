@@ -2,13 +2,16 @@ package entity;
 
 public final class Contact {
 
-    private final int contactId;
+    private int contactId;
     private String fullName;
     private String firstName;
     private String lastName;
     private String group;
     private String address;
     private String phone;
+
+    public Contact() {
+    }
 
     public Contact(final int id, final String name, final String contactGroup,
             final String contactAddress, final String phoneNumber) {
@@ -21,6 +24,10 @@ public final class Contact {
 
     public int getContactId() {
         return contactId;
+    }
+
+    public void setContactId(final int id) {
+        this.contactId = id;
     }
 
     public String getFullName() {

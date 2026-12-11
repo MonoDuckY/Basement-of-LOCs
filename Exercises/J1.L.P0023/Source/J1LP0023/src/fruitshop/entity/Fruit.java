@@ -2,14 +2,17 @@ package fruitshop.entity;
 
 public final class Fruit {
 
-    private final int fruitId;
-    private final String fruitName;
-    private final double price;
-    private final String origin;
+    private int fruitId;
+    private String fruitName;
+    private double price;
+    private String origin;
 
-    // The only mutable field. Stock changes exclusively through sell() so
-    // the "never negative, never oversold" invariant cannot be bypassed.
+    // Stock changes during shopping via sell() so the "never negative,
+    // never oversold" invariant cannot be bypassed.
     private int quantity;
+
+    public Fruit() {
+    }
 
     public Fruit(final int id, final String name, final double cost,
             final String from, final int stock) {
@@ -24,20 +27,40 @@ public final class Fruit {
         return fruitId;
     }
 
+    public void setFruitId(final int id) {
+        this.fruitId = id;
+    }
+
     public String getFruitName() {
         return fruitName;
+    }
+
+    public void setFruitName(final String name) {
+        this.fruitName = name;
     }
 
     public double getPrice() {
         return price;
     }
 
+    public void setPrice(final double cost) {
+        this.price = cost;
+    }
+
     public String getOrigin() {
         return origin;
     }
 
+    public void setOrigin(final String from) {
+        this.origin = from;
+    }
+
     public int getQuantity() {
         return quantity;
+    }
+
+    public void setQuantity(final int stock) {
+        this.quantity = stock;
     }
 
     public boolean canSell(final int amount) {

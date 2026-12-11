@@ -3,18 +3,12 @@ package fruitshop.ui;
 import fruitshop.controller.ShopController;
 import fruitshop.entity.Fruit;
 import fruitshop.entity.Item;
-import fruitshop.utils.ValidatedInput;
 import java.util.ArrayList;
 
 public final class ShoppingUI {
 
     private static final String NO_FRUIT = "No fruit is available. "
             + "Please create fruit first.";
-    private static final String ITEM_PROMPT = "Please choose item: ";
-    private static final String QUANTITY_PROMPT = "Please input quantity: ";
-    private static final String ORDER_NOW_PROMPT =
-            "Do you want to order now (Y/N) ";
-    private static final String NAME_PROMPT = "Input your name: ";
     private static final String OUT_OF_STOCK = "This fruit is out of stock.";
     private static final String SELECTED = "You selected: ";
     private static final String AVAILABLE = "Available: ";
@@ -24,13 +18,10 @@ public final class ShoppingUI {
     private static final String TOTAL_FORMAT = "Total: %.0f$%n";
 
     private final ShopController controller;
-    private final ValidatedInput input;
     private final FruitUI listPrinter;
 
-    public ShoppingUI(final ShopController shop,
-            final ValidatedInput reader, final FruitUI printer) {
+    public ShoppingUI(final ShopController shop, final FruitUI printer) {
         this.controller = shop;
-        this.input = reader;
         this.listPrinter = printer;
     }
 
@@ -43,15 +34,12 @@ public final class ShoppingUI {
         boolean shopping = true;
         while (shopping) {
             listPrinter.showFruitList();
-            int item = input.readInt(ITEM_PROMPT, 1,
-                    controller.getFruitCount());
-            Fruit fruit = controller.getFruitByItemNumber(item);
+            Fruit fruit = controller.selectFruitForShopping();
             System.out.println(SELECTED + fruit.getFruitName());
             shopping = addToCart(fruit, cart);
         }
         printInvoice(cart);
-        String customer = input.readNonEmpty(NAME_PROMPT);
-        controller.saveOrder(customer, cart);
+        controller.checkout(cart);
     }
 
     // True keeps the buyer shopping. Stock is deducted here, at add-to-cart
@@ -64,12 +52,11 @@ public final class ShoppingUI {
             return true;
         }
         System.out.println(AVAILABLE + available);
-        int amount = input.readInt(QUANTITY_PROMPT, 1, available);
-        Item sold = controller.sell(fruit, amount);
+        Item sold = controller.purchaseFruit(fruit);
         if (sold != null) {
             cart.add(sold);
         }
-        return !input.readYesNo(ORDER_NOW_PROMPT);
+        return !controller.confirmOrderNow();
     }
 
     private void printInvoice(final ArrayList<Item> cart) {

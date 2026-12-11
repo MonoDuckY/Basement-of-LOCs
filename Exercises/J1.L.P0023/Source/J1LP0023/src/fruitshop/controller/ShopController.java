@@ -1,41 +1,65 @@
 package fruitshop.controller;
 
 import fruitshop.bo.FruitBO;
+import fruitshop.bo.FruitInputer;
 import fruitshop.bo.OrderBO;
 import fruitshop.entity.Fruit;
 import fruitshop.entity.Item;
+import fruitshop.utils.ValidatedInput;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 public final class ShopController {
 
-    private final FruitBO fruitBO = new FruitBO();
-    private final OrderBO orderBO = new OrderBO();
+    private final FruitBO fruitBO;
+    private final OrderBO orderBO;
+    private final FruitInputer fruitInputer;
 
-    public boolean createFruit(final String name, final double price,
-            final String origin, final int quantity) {
-        return fruitBO.createFruit(name, price, origin, quantity);
+    public ShopController(final ValidatedInput validatedInput) {
+        this.fruitBO = new FruitBO();
+        this.orderBO = new OrderBO();
+        this.fruitInputer = new FruitInputer(validatedInput);
     }
 
-    public int getFruitCount() {
-        return fruitBO.count();
+    public List<Fruit> createFruits() {
+        List<Fruit> created = new ArrayList<Fruit>();
+        boolean creating = true;
+        while (creating) {
+            Fruit fruit = fruitInputer.inputFruit();
+            if (fruitBO.addFruit(fruit)) {
+                created.add(fruit);
+            }
+            creating = fruitInputer.askContinueCreating();
+        }
+        return created;
+    }
+
+    public List<Fruit> getAllFruits() {
+        return fruitBO.getAllFruits();
     }
 
     public boolean hasFruits() {
         return !fruitBO.isEmpty();
     }
 
-    public Fruit getFruitByItemNumber(final int itemNumber) {
+    public Fruit selectFruitForShopping() {
+        int itemNumber = fruitInputer.inputItemChoice(fruitBO.count());
         return fruitBO.getByItemNumber(itemNumber);
     }
 
-    public Item sell(final Fruit fruit, final int amount) {
+    public Item purchaseFruit(final Fruit fruit) {
+        int amount = fruitInputer.inputOrderQuantity(fruit.getQuantity());
         return fruitBO.sell(fruit, amount);
     }
 
-    public boolean saveOrder(final String customerName,
-            final ArrayList<Item> items) {
-        return orderBO.saveOrder(customerName, items);
+    public boolean confirmOrderNow() {
+        return fruitInputer.askOrderNow();
+    }
+
+    public boolean checkout(final ArrayList<Item> cart) {
+        String customerName = fruitInputer.inputCustomerName();
+        return orderBO.saveOrder(customerName, cart);
     }
 
     public boolean hasOrders() {

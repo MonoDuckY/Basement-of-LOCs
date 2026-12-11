@@ -17,18 +17,17 @@ public final class ContactBO {
         this.lastId = 0;
     }
 
-    public boolean addContact(final String name, final String group,
-            final String address, final String phone) {
-        if (isBlank(name) || isBlank(group) || isBlank(address)) {
-            return false;
-        }
-        if (!PhoneValidator.isValid(phone)) {
+    public boolean addContact(final Contact contact) {
+        if (contact == null
+                || isBlank(contact.getFullName())
+                || isBlank(contact.getGroup())
+                || isBlank(contact.getAddress())
+                || !PhoneValidator.isValid(contact.getPhone())) {
             return false;
         }
         int nextId = lastId + 1;
-        Contact created = new Contact(nextId, name, group, address,
-                phone.trim());
-        if (contacts.add(created)) {
+        contact.setContactId(nextId);
+        if (contacts.add(contact)) {
             lastId = nextId;
             return true;
         }

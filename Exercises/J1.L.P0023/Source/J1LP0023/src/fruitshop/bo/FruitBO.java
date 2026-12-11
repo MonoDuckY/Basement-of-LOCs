@@ -3,19 +3,28 @@ package fruitshop.bo;
 import fruitshop.entity.Fruit;
 import fruitshop.entity.Item;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public final class FruitBO {
 
     private final ArrayList<Fruit> fruits = new ArrayList<Fruit>();
 
-    public boolean createFruit(final String name, final double price,
-            final String origin, final int quantity) {
-        if (isBlank(name) || isBlank(origin) || price <= 0 || quantity <= 0) {
+    public boolean addFruit(final Fruit fruit) {
+        if (fruit == null || isBlank(fruit.getFruitName())
+                || isBlank(fruit.getOrigin())
+                || fruit.getPrice() <= 0 || fruit.getQuantity() <= 0) {
             return false;
         }
         int nextId = fruits.size() + 1;
-        return fruits.add(new Fruit(nextId, name.trim(), price,
-                origin.trim(), quantity));
+        fruit.setFruitId(nextId);
+        fruit.setFruitName(fruit.getFruitName().trim());
+        fruit.setOrigin(fruit.getOrigin().trim());
+        return fruits.add(fruit);
+    }
+
+    public List<Fruit> getAllFruits() {
+        return Collections.unmodifiableList(fruits);
     }
 
     public int count() {

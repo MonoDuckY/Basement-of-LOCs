@@ -1,7 +1,6 @@
 package ui;
 
 import controller.EbankController;
-import entity.Account;
 import entity.Language;
 import utils.ValidatedInput;
 
@@ -50,25 +49,6 @@ public final class EbankUI {
     }
 
     private void handleLogin(final Language language) {
-        controller.selectLanguage(language);
-
-        String accountNumber = input.read(
-                controller.getMessage("account.prompt") + " ",
-                controller::checkAccountNumber);
-        String password = input.read(
-                controller.getMessage("password.prompt") + " ",
-                controller::checkPassword);
-
-        Account account = controller.createAccount(accountNumber, password);
-
-        String captcha = controller.generateCaptcha();
-        System.out.println(
-                controller.getMessage("captcha.label") + " " + captcha);
-        input.read(
-                controller.getMessage("captcha.prompt") + " ",
-                captchaInput -> controller.checkCaptcha(captchaInput, captcha));
-
-        System.out.println(controller.getMessage("login.success")
-                + " (" + account.getAccountNumber() + ")");
+        System.out.println(controller.login(language));
     }
 }

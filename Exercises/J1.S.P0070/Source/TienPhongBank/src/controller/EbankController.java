@@ -1,46 +1,29 @@
 package controller;
 
 import bo.Ebank;
+import bo.EbankInputer;
 import entity.Account;
 import entity.Language;
+import utils.ValidatedInput;
 
 public final class EbankController {
 
     private final Ebank ebank;
+    private final EbankInputer ebankInputer;
 
-    public EbankController(final Ebank ebankService) {
-        this.ebank = ebankService;
+    public EbankController(final ValidatedInput validatedInput) {
+        this.ebank = new Ebank();
+        this.ebankInputer = new EbankInputer(validatedInput, this.ebank);
     }
 
-    public void selectLanguage(final Language language) {
+    public String login(final Language language) {
         if (language != null) {
             ebank.setLocate(language.getLocale());
         }
-    }
-
-    public String getMessage(final String key) {
-        return ebank.getMessage(key);
-    }
-
-    public String checkAccountNumber(final String accountNumber) {
-        return ebank.checkAccountNumber(accountNumber);
-    }
-
-    public String checkPassword(final String password) {
-        return ebank.checkPassword(password);
-    }
-
-    public String generateCaptcha() {
-        return ebank.generateCaptcha();
-    }
-
-    public String checkCaptcha(final String captchaInput,
-            final String captchaGenerate) {
-        return ebank.checkCaptcha(captchaInput, captchaGenerate);
-    }
-
-    public Account createAccount(final String accountNumber,
-            final String password) {
-        return new Account(accountNumber, password);
+        Account account = ebankInputer.inputAccount();
+        String captcha = ebank.generateCaptcha();
+        ebankInputer.inputAndVerifyCaptcha(captcha);
+        return ebank.getMessage("login.success")
+                + " (" + account.getAccountNumber() + ")";
     }
 }

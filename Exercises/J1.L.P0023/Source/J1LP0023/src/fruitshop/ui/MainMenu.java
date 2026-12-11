@@ -21,8 +21,8 @@ public final class MainMenu {
 
     public MainMenu(final ShopController shop, final ValidatedInput reader) {
         this.input = reader;
-        this.fruitUI = new FruitUI(shop, reader);
-        this.shoppingUI = new ShoppingUI(shop, reader, fruitUI);
+        this.fruitUI = new FruitUI(shop);
+        this.shoppingUI = new ShoppingUI(shop, fruitUI);
         this.orderUI = new OrderUI(shop);
     }
 

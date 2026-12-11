@@ -1,6 +1,5 @@
 package ui;
 
-import bo.Ebank;
 import controller.EbankController;
 import java.util.Scanner;
 import utils.ValidatedInput;
@@ -13,8 +12,7 @@ public final class Main {
     public static void main(final String[] args) {
         Scanner scanner = new Scanner(System.in);
         ValidatedInput input = new ValidatedInput(scanner);
-        Ebank ebank = new Ebank();
-        EbankController controller = new EbankController(ebank);
+        EbankController controller = new EbankController(input);
         EbankUI ui = new EbankUI(input, controller);
         ui.run();
     }
