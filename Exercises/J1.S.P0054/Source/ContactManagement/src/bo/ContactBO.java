@@ -3,7 +3,6 @@ package bo;
 import entity.Contact;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 import utils.PhoneValidator;
 
@@ -38,24 +37,22 @@ public final class ContactBO {
         return Collections.unmodifiableList(contacts);
     }
 
-    public Contact findById(final int id) {
-        for (Contact contact : contacts) {
-            if (contact.getContactId() == id) {
-                return contact;
-            }
-        }
-        return null;
-    }
-
     public boolean deleteContact(final int id) {
-        Iterator<Contact> iterator = contacts.iterator();
-        while (iterator.hasNext()) {
-            if (iterator.next().getContactId() == id) {
-                iterator.remove();
-                return true;
-            }
+        int index = searchById(id);
+        if (index != -1) {
+            contacts.remove(index);
+            return true;
         }
         return false;
+    }
+
+    private int searchById(final int id) {
+        for (int index = 0; index < contacts.size(); index++) {
+            if (contacts.get(index).getContactId() == id) {
+                return index;
+            }
+        }
+        return -1;
     }
 
     private boolean isBlank(final String value) {
