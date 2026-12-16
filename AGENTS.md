@@ -17,6 +17,9 @@ Follow the 3-layer console architecture demonstrated in `Exercises/CandidateMana
 - **Controller as an orchestrator (no raw pass-through wrappers):**
   - Do **not** write 1-line pass-through controller methods that accept raw primitive fields from `ui` (e.g., `addContact(String name, String group, ...)`).
   - Controller methods orchestrate `*Inputer` (to gather/validate input into an entity or lookup key) and `*BO`/`*Manager` (to execute business logic).
+- **No unnecessary `utils` / `Validator` pass-through in `controller`:**
+  - `controller` **MUST NOT** `import` or accept input/validation helpers (e.g., `ValidatedInput`, `Validator`, `Scanner`) in its constructor just to forward them to `*Inputer` or `*BO`.
+  - Design console input/validation helpers in `utils` as `static` utility methods (with a shared `private static final Scanner` inside `utils`) so `ui`, `*Inputer`, and `*BO` call `utils` directly, keeping `controller` free of unused `utils` dependencies (no-arg constructor).
 - **Separate `*Inputer` and `*BO`/`*Manager` in `bo`:**
   - `bo/*Inputer`: prompts for user input via `utils` and builds/returns valid `entity` objects (or operation inputs like IDs).
   - `bo/*BO` or `bo/*Manager`: manages collections and business operations on `entity` objects (e.g., `addContact(Contact c)`), assigning auto-increment IDs internally instead of taking raw primitive strings.
