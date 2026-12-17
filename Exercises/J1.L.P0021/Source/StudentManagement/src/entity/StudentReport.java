@@ -4,7 +4,7 @@ public final class StudentReport {
 
     private final String studentName;
     private final String courseName;
-    private final int totalCourse;
+    private int totalCourse;
 
     public StudentReport(final String name, final String course,
             final int total) {
@@ -23,6 +23,10 @@ public final class StudentReport {
 
     public int getTotalCourse() {
         return totalCourse;
+    }
+
+    public void incrementTotal() {
+        this.totalCourse++;
     }
 
     @Override

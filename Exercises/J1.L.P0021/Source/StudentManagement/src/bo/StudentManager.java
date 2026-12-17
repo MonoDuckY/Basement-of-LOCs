@@ -142,29 +142,19 @@ public final class StudentManager {
     }
 
     public List<StudentReport> generateReport() {
-        Map<String, Integer> countMap = new LinkedHashMap<>();
-        Map<String, String> nameMap = new LinkedHashMap<>();
-        Map<String, String> courseMap = new LinkedHashMap<>();
+        Map<String, StudentReport> reportMap = new LinkedHashMap<>();
 
         for (Student student : students) {
             String key = student.getId().toUpperCase() + "|"
                     + student.getCourseName().toUpperCase();
-            Integer currentCount = countMap.get(key);
-            if (currentCount == null) {
-                countMap.put(key, 1);
-                nameMap.put(key, student.getStudentName());
-                courseMap.put(key, student.getCourseName());
+            StudentReport report = reportMap.get(key);
+            if (report == null) {
+                reportMap.put(key, new StudentReport(
+                        student.getStudentName(), student.getCourseName(), 1));
             } else {
-                countMap.put(key, currentCount + 1);
+                report.incrementTotal();
             }
         }
-
-        List<StudentReport> reports = new ArrayList<>();
-        for (Map.Entry<String, Integer> entry : countMap.entrySet()) {
-            String key = entry.getKey();
-            reports.add(new StudentReport(
-                    nameMap.get(key), courseMap.get(key), entry.getValue()));
-        }
-        return reports;
+        return new ArrayList<>(reportMap.values());
     }
 }
